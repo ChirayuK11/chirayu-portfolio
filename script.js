@@ -1,4 +1,7 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav-links');
-toggle?.addEventListener('click', () => nav.classList.toggle('open'));
-document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.section').forEach(section => observer.observe(section));
+}
